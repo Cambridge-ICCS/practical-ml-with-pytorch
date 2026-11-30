@@ -6,25 +6,28 @@
 <script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="slides_files/libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
 <link href="slides_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.38">
+  <meta name="generator" content="quarto-1.11.9">
 
   <title>Introduction to Neural Networks with PyTorch</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -118,7 +121,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-e8ad971eccac43fb3f7949856a7824a4.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto-66993ac99ba04006fb0bca3661726eb4.css">
   <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -218,12 +221,12 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Introduction to Neural Networks with PyTorch</h1>
-  <p class="subtitle">Calipso Workshop 2026</p>
+  <p class="subtitle">STEP-UP ByteSized dRTP</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Isaac Akanho 
+Isaac Akanho
 </div>
         <p class="quarto-title-affiliation">
             ICCS/Cambridge
@@ -231,7 +234,7 @@ Isaac Akanho
     </div>
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Nirav Shah <a href="https://orcid.org/0000-0002-6378-0898" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>
+David Kamm <a href="https://orcid.org/0009-0006-2210-3715" class="quarto-title-author-orcid" aria-label="ORCID profile for David Kamm"> <img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a>
 </div>
         <p class="quarto-title-affiliation">
             ICCS/Cambridge
@@ -243,7 +246,7 @@ Nirav Shah <a href="https://orcid.org/0000-0002-6378-0898" class="quarto-title-a
 <section id="rough-schedule" class="slide level2 smaller">
 <h2>Rough Schedule</h2>
 <div class="columns">
-<div class="column" style="width:50%;">
+<div class="column" style="width:80%;">
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -253,39 +256,24 @@ Nirav Shah <a href="https://orcid.org/0000-0002-6378-0898" class="quarto-title-a
 </thead>
 <tbody>
 <tr class="odd">
-<td>9:00–9:40</td>
-<td>Introduction to Neural Networks</td>
+<td>14:00–14:30</td>
+<td>Introduction to Neural Networks (David)</td>
 </tr>
 <tr class="even">
-<td>9:40–10:30</td>
-<td>Classification Using Tabular Data</td>
+<td>14:30–15:20</td>
+<td>Classification Using Tabular Data (Isaac)</td>
 </tr>
 <tr class="odd">
-<td>10:30–11:00</td>
-<td>Break</td>
-</tr>
-<tr class="even">
-<td>11:00–12:30</td>
-<td>Classification Using Tabular Data (cont.)</td>
-</tr>
-<tr class="odd">
-<td>12:10–12:30</td>
-<td>Introduction to Convolutional Neural Networks</td>
-</tr>
-<tr class="even">
-<td>12:30–13:30</td>
-<td>Lunch</td>
+<td>15:20–15:30</td>
+<td>Questions</td>
 </tr>
 </tbody>
 </table>
-<div style="color: turquoise;">
-
-</div>
 </div></div>
 </section>
 <section id="material" class="slide level2 smaller">
 <h2>Material</h2>
-<p>These slides can be viewed at:</p>
+<p>The full material to these slides can be viewed at:</p>
 <ul>
 <li><a href="https://cambridge-iccs.github.io/practical-ml-with-pytorch">https://cambridge-iccs.github.io/practical-ml-with-pytorch</a></li>
 </ul>
@@ -312,16 +300,8 @@ Based on the workshop developed by <a href="https://orcid.org/0000-0001-5001-481
 <ul>
 <li>provide an understanding of the structure of a PyTorch model and ML pipeline,</li>
 <li>introduce the different functionalities PyTorch might provide,</li>
-<li>encourage good research software engineering (RSE) practice, and</li>
-<li>exercise careful consideration and understanding of data used for training ML models.</li>
-</ul>
-<p><br>
-<br>
-With regards to specific ML content, we cover:</p>
-<ul>
-<li>using ML for both classification and regression,</li>
-<li>artificial neural networks (ANNs) and convolutional neural networks (CNNs)</li>
-<li>treatment of tabular data and image data</li>
+<li>exercise careful consideration and understanding of data used for training ML models,</li>
+<li>demonstrate ML using PyTorch for classification problems.</li>
 </ul>
 <!--
 ## NCAS School (rough) Schedule {.smaller}
@@ -361,66 +341,33 @@ Helping Today:
 -->
 </section>
 <section>
-<section id="part-1-neural-network-basics-and-fun-applications." class="title-slide slide level1 center">
-<h1>Part 1: Neural-network basics – and fun applications.</h1>
+<section id="neural-network-basics-and-fun-applications." class="title-slide slide level1 center">
+<h1>Neural-network basics – and fun applications.</h1>
 
 </section>
 <section id="stochastic-gradient-descent-sgd" class="slide level2">
 <h2>Stochastic gradient descent (SGD)</h2>
 <ul>
 <li>Generally speaking, most neural networks are fit/trained using SGD (or some variant of it).</li>
-<li>To understand how one might fit a function with SGD, let’s start with a straight line: <span class="math display">\[y=mx+c\]</span></li>
+<li>To understand how one might fit a function with SGD, let’s start with a straight line: <span class="math display">\[f(x)=mx+c\]</span></li>
 </ul>
 </section>
 <section id="fitting-a-straight-line-with-sgd-i" class="slide level2 smaller">
 <h2>Fitting a straight line with SGD I</h2>
 <ul>
-<li><strong>Question</strong>—when we a differentiate a function, what do we get?</li>
+<li><p>Suppose we have some observed data points, each consisting of an input <span class="math inline">\(x_i\)</span> and a corresponding target <span class="math inline">\(y_i\)</span>: <span class="math inline">\(\{x_i, y_i\}\)</span></p></li>
+<li><p>Our model predicts: <span class="math display">\[
+\widehat{y}_{i}=f(x_i)=mx_i+c
+\]</span></p></li>
+<li><p>We can measure the distance between our model <span class="math inline">\(\widehat{y}_{i}\)</span> and the data points <span class="math inline">\(y_{i}\)</span>: <span class="math display">\[e = |\widehat{y}_i - y_{i}|\]</span></p></li>
+<li><p><span class="math inline">\(e\)</span> depends on the model parameters <span class="math inline">\(m\)</span> and <span class="math inline">\(c\)</span>.</p></li>
 </ul>
-<div class="fragment fade-in">
-<ul>
-<li>Consider:</li>
-</ul>
-<p><span class="math display">\[y = mx + c\]</span></p>
-<p><span class="math display">\[\frac{dy}{dx} = m\]</span></p>
-<ul>
-<li><span class="math inline">\(m\)</span> is certainly <span class="math inline">\(y\)</span>’s slope, but is there a (perhaps) more fundamental way to view a derivative?</li>
-</ul>
-</div>
 </section>
 <section id="fitting-a-straight-line-with-sgd-ii" class="slide level2 smaller">
 <h2>Fitting a straight line with SGD II</h2>
-<ul>
-<li><strong>Answer</strong>—a function’s derivative gives a <em>vector</em> which points in the direction of <em>steepest ascent</em>.</li>
-</ul>
-<div class="fragment fade-in">
-<div class="columns">
-<div class="column" style="width:50%;">
-<ul>
-<li>Consider</li>
-</ul>
-<p><span class="math display">\[y = x\]</span></p>
-<p><span class="math display">\[\frac{dy}{dx} = 1\]</span></p>
-<ul>
-<li>What is the direction of <em>steepest descent?</em></li>
-</ul>
-<p><span class="math display">\[-\frac{dy}{dx}\]</span></p>
-</div></div>
-<p><img data-src="straight-line.png" class="absolute" style="top: 35%; left: 60%; width: 40%; "></p>
-</div>
-</section>
-<section id="fitting-a-straight-line-with-sgd-iii" class="slide level2 smaller">
-<h2>Fitting a straight line with SGD III</h2>
-<ul>
-<li>When fitting a function, we are essentially creating a model, <span class="math inline">\(f\)</span>, which describes some data, <span class="math inline">\(y\)</span>.</li>
-<li>We therefore need a way of measuring how well a model’s predictions match our observations.</li>
-</ul>
-</section>
-<section id="fitting-a-straight-line-with-sgd-iv" class="slide level2 smaller">
-<h2>Fitting a straight line with SGD IV</h2>
 
 <img data-src="error-line.png" class="r-stretch"><ul>
-<li>We can measure the distance between <span class="math inline">\(f(x_{i})\)</span> and <span class="math inline">\(y_{i}\)</span>.</li>
+<li>Goal is to find the optimal combination of <span class="math inline">\(m\)</span> and <span class="math inline">\(c\)</span> to <strong>minimise the loss</strong>.</li>
 </ul>
 <!-- :::: {.columns} -->
 <!-- ::: {.column width="30%"} -->
@@ -432,26 +379,26 @@ Helping Today:
 | 2.0      | 3.9     |
 | 3.0      | 6.2     | -->
 </section>
-<section id="fitting-a-straight-line-with-sgd-v" class="slide level2 smaller">
-<h2>Fitting a straight line with SGD V</h2>
+<section id="fitting-a-straight-line-with-sgd-iii" class="slide level2 smaller">
+<h2>Fitting a straight line with SGD III</h2>
 <!-- ::: {.column width="70%"} -->
 <ul>
 <li>Normally we might consider the mean-squared error:</li>
 </ul>
-<p><span class="math display">\[L_{\text{MSE}} = \frac{1}{n}\sum_{i=1}^{n}\left(y_{i} - f(x_{i})\right)^{2}\]</span></p>
+<p><span class="math display">\[L_{\text{MSE}} = \frac{1}{n}\sum_{i=1}^{n}\left(y_{i} - \widehat{y}_{i}\right)^{2}\]</span></p>
 <div class="columns">
 <div class="column" style="width:45%;">
 <ul>
 <li><p>Model: &nbsp;<span class="math inline">\(f(x) = mx + c\)</span></p></li>
 <li><p>Data: &nbsp;<span class="math inline">\(\{x_{i}, y_{i}\}\)</span></p></li>
-<li><p>Loss: &nbsp;<span class="math inline">\(\frac{1}{n}\sum_{i=1}^{n}(y_{i} - x_{i})^{2}\)</span></p></li>
+<li><p>Loss: &nbsp;<span class="math inline">\(\frac{1}{n}\sum_{i=1}^{n}(y_{i} - \widehat{y}_{i})^{2}\)</span></p></li>
 </ul>
 </div><div class="column" style="width:55%;">
 <ul>
 <li>We can differentiate the loss function w.r.t. to each parameter in the the model <span class="math inline">\(f\)</span>. <span class="math display">\[
 \begin{align}
 L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
-  &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - mx_{i} + c)^{2}
+  &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - mx_{i} - c)^{2}
 \end{align}
 \]</span></li>
 </ul>
@@ -461,7 +408,7 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 <section id="fitting-a-straight-line-with-sgd-vi" class="slide level2 smaller">
 <h2>Fitting a straight line with SGD VI</h2>
 <ul>
-<li>Differential:</li>
+<li>With chain-rule:</li>
 </ul>
 <p><span class="math display">\[
 \frac{\partial L}{\partial m}
@@ -474,33 +421,34 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 \frac{1}{n}\sum_{i=1}^{n} 2\bigl(m\,x_{i}+c-y_{i}\bigr).
 \]</span></p>
 <ul>
-<li>This gradient is used to find the parameters that <strong>minimise the loss</strong>, thereby reducing overall error.</li>
+<li><p>The gradient <span class="math inline">\(\vec{\nabla} L = \begin{bmatrix} \frac{\partial L}{\partial m} \\ \frac{\partial L}{\partial c} \end{bmatrix}\)</span> then points in the direction of <em>steepest ascent</em>.</p></li>
+<li><p><span class="math inline">\(-\vec{\nabla} L\)</span> in the direction of <em>steepest descent</em>.</p></li>
 </ul>
 </section>
-<section id="update-rule" class="slide level2">
-<h2>Update Rule</h2>
+<section id="fitting-a-straight-line-with-sgd-v" class="slide level2 smaller">
+<h2>Fitting a straight line with SGD V</h2>
 <ul>
+<li>Assuming an initial guess for the model parameters <span class="math display">\[\begin{bmatrix}
+m_{0} \\
+c_{0}
+\end{bmatrix}
+\]</span></li>
 <li>We can iteratively minimise the loss by stepping the model’s parameters in the direction of steepest descent:</li>
 </ul>
-<div class="quarto-layout-panel" data-layout="[0.5, 1, 0.5, 1, 0.5]">
-<div class="quarto-layout-row">
-<div id="placeholder" class="quarto-layout-cell" style="flex-basis: 14.3%;justify-content: flex-start;">
-
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 28.6%;justify-content: flex-start;">
-<p><span class="math display">\[m_{n + 1} = m_{n} - \frac{dL}{dm} \cdot l_{r}\]</span></p>
-</div>
-<div id="placeholder" class="quarto-layout-cell" style="flex-basis: 14.3%;justify-content: flex-start;">
-
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 28.6%;justify-content: flex-start;">
-<p><span class="math display">\[c_{n + 1} = c_{n} - \frac{dL}{dc} \cdot l_{r}\]</span></p>
-</div>
-<div id="placeholder" class="quarto-layout-cell" style="flex-basis: 14.3%;justify-content: flex-start;">
-
-</div>
-</div>
-</div>
+<p><span class="math display">\[\begin{bmatrix}
+m_{n+1} \\
+c_{n+1}
+\end{bmatrix} =
+\begin{bmatrix}
+m_{n} \\
+c_{n}
+\end{bmatrix} -
+l_{r} \, \vec{\nabla}L_{n} =
+\begin{bmatrix}
+m_{n} - l_{r}\frac{dL}{dm}|_{m_{n}, c_{n}}\\
+c_{n} - l_{r}\frac{dL}{dc}|_{m_{n}, c_{n}}
+\end{bmatrix}
+\]</span></p>
 <ul>
 <li>where <span class="math inline">\(l_{\text{r}}\)</span> is a small constant known as the <em>learning rate</em>.</li>
 </ul>
@@ -511,14 +459,17 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 <ul>
 <li>Some<sup>1</sup> data.</li>
 <li>A model.</li>
-<li>A loss function</li>
+<li>A loss function.</li>
 <li>An optimisation procedure (often SGD and other flavours of SGD).</li>
 </ul>
+<div class="fragment fade-in">
+<p>To evaluate how well our model performs, we can split our data into <strong>training</strong>, <strong>validation</strong> and <strong>testing</strong> sets.</p>
+</div>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>Well, a suitable amount of - often a lot.</p></li></ol></aside></section>
 <section id="what-about-neural-networks" class="slide level2 smaller">
 <h2>What about neural networks?</h2>
 <ul>
-<li>Neural networks are just functions.</li>
+<li>Neural networks are just functions (usually with many parameters).</li>
 <li>We can “train”, or “fit”, them as we would any other function:
 <ul>
 <li>by iteratively nudging parameters to minimise a loss.</li>
@@ -536,16 +487,16 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 <li>The simplest neural networks commonly used are generally called fully-connected neural nets, dense networks, multi-layer perceptrons, or artifical neural networks (ANNs).</li>
 </ul>
 <div class="columns">
-<div class="column" style="width:40%;">
+<div class="column" style="width:50%;">
 <ul>
-<li>We map between the features at consecutive layers through matrix multiplication and the application of some non-linear activation function.</li>
+<li>We map between the features at consecutive layers through matrix multiplication (weights <span class="math inline">\(W_{l}\)</span> and bias <span class="math inline">\(b_{l}\)</span>) and the application of some non-linear activation function (<span class="math inline">\(\sigma\)</span>).</li>
 </ul>
 <p><span class="math display">\[a_{l+1} = \sigma \left( W_{l}a_{l} + b_{l} \right)\]</span></p>
 <ul>
 <li>For common choices of activation function, see the <a href="https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity">PyTorch</a> docs.</li>
 </ul>
 </div></div>
-<p><img data-src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*whWZiPnG0rXxels-.jpg" class="absolute" style="border-radius: 50%;top: 35%; left: 42.5%; width: 65%; "></p>
+<p><img data-src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*whWZiPnG0rXxels-.jpg" class="absolute" style="border-radius: 40%;top: 35%; left: 55%; width: 55%; "></p>
 <div class="attribution">
 <p>Image source: <a href="https://www.3blue1brown.com/topics/neural-networks">3Blue1Brown</a></p>
 </div>
@@ -572,7 +523,7 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 <section id="python-and-pytorch" class="title-slide slide level1 smaller center">
 <h1>Python and PyTorch</h1>
 <ul>
-<li>In this workshop, we will implement some straightforward neural networks in PyTorch, and use them for different classification and regression problems.</li>
+<li>In this workshop, we will implement some straightforward neural networks in PyTorch, and use them for a classification problem.</li>
 <li>PyTorch is a deep learning framework that can be used in both Python and C++.</li>
 <li>There are other frameworks like Jax, Tensorflow, PyTorch Lightning</li>
 <li>See the PyTorch website: <a href="https://pytorch.org/">https://pytorch.org/</a></li>
@@ -599,37 +550,37 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 </section>
 <section id="anatomy-of-a-custom-dataset" class="slide level2">
 <h2>Anatomy of a custom <code>Dataset</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="kw">class</span> MyDataset(torch.utils.data.Dataset):</span>
-<span id="cb1-2"><a href=""></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, root_dir, split<span class="op">=</span><span class="st">"train"</span>, transform<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb1-3"><a href=""></a>        <span class="co"># 1️ load or download files / labels</span></span>
-<span id="cb1-4"><a href=""></a>        <span class="va">self</span>.paths, <span class="va">self</span>.labels <span class="op">=</span> load_index_file(root_dir, split)</span>
-<span id="cb1-5"><a href=""></a>        <span class="va">self</span>.transform <span class="op">=</span> transform  <span class="co"># 2️ save transforms</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="kw">class</span> MyDataset(torch.utils.data.Dataset):</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, root_dir, split<span class="op">=</span><span class="st">"train"</span>, transform<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb1-3"><a href="" aria-label="3"></a>        <span class="co"># 1️ load or download files / labels</span></span>
+<span id="cb1-4"><a href="" aria-label="4"></a>        <span class="va">self</span>.paths, <span class="va">self</span>.labels <span class="op">=</span> load_index_file(root_dir, split)</span>
+<span id="cb1-5"><a href="" aria-label="5"></a>        <span class="va">self</span>.transform <span class="op">=</span> transform  <span class="co"># 2️ save transforms</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><em>The constructor is where you gather file paths, download archives, read CSVs, etc.</em></p>
 </section>
 <section id="len__-__getitem__" class="slide level2">
 <h2><code>__len__</code> &amp; <code>__getitem__</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
-<span id="cb2-2"><a href=""></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.paths)      <span class="co"># total #samples</span></span>
-<span id="cb2-3"><a href=""></a></span>
-<span id="cb2-4"><a href=""></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, idx):</span>
-<span id="cb2-5"><a href=""></a>        img <span class="op">=</span> PIL.Image.<span class="bu">open</span>(<span class="va">self</span>.paths[idx]).convert(<span class="st">"RGB"</span>)</span>
-<span id="cb2-6"><a href=""></a>        <span class="cf">if</span> <span class="va">self</span>.transform:          <span class="co"># 3️ apply transforms</span></span>
-<span id="cb2-7"><a href=""></a>            img <span class="op">=</span> <span class="va">self</span>.transform(img)</span>
-<span id="cb2-8"><a href=""></a>        label <span class="op">=</span> <span class="va">self</span>.labels[idx]</span>
-<span id="cb2-9"><a href=""></a>        <span class="cf">return</span> img, label           <span class="co"># 4️ single example</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>    <span class="kw">def</span> <span class="fu">__len__</span>(<span class="va">self</span>):</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>        <span class="cf">return</span> <span class="bu">len</span>(<span class="va">self</span>.paths)      <span class="co"># total #samples</span></span>
+<span id="cb2-3"><a href="" aria-label="3"></a></span>
+<span id="cb2-4"><a href="" aria-label="4"></a>    <span class="kw">def</span> <span class="fu">__getitem__</span>(<span class="va">self</span>, idx):</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>        img <span class="op">=</span> PIL.Image.<span class="bu">open</span>(<span class="va">self</span>.paths[idx]).convert(<span class="st">"RGB"</span>)</span>
+<span id="cb2-6"><a href="" aria-label="6"></a>        <span class="cf">if</span> <span class="va">self</span>.transform:          <span class="co"># 3️ apply transforms</span></span>
+<span id="cb2-7"><a href="" aria-label="7"></a>            img <span class="op">=</span> <span class="va">self</span>.transform(img)</span>
+<span id="cb2-8"><a href="" aria-label="8"></a>        label <span class="op">=</span> <span class="va">self</span>.labels[idx]</span>
+<span id="cb2-9"><a href="" aria-label="9"></a>        <span class="cf">return</span> img, label           <span class="co"># 4️ single example</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With these two methods PyTorch knows <strong>how big</strong> the dataset is and <strong>how to fetch</strong> one record.</p>
 </section>
 <section id="using-the-custom-dataset" class="slide level2">
 <h2>Using the custom dataset</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href=""></a><span class="im">from</span> torchvision <span class="im">import</span> transforms</span>
-<span id="cb3-2"><a href=""></a></span>
-<span id="cb3-3"><a href=""></a>train_ds <span class="op">=</span> MyDataset(</span>
-<span id="cb3-4"><a href=""></a>    <span class="st">"data/cats_vs_dogs"</span>,</span>
-<span id="cb3-5"><a href=""></a>    split<span class="op">=</span><span class="st">"train"</span>,</span>
-<span id="cb3-6"><a href=""></a>    transform<span class="op">=</span>transforms.ToTensor()</span>
-<span id="cb3-7"><a href=""></a>)</span>
-<span id="cb3-8"><a href=""></a><span class="bu">print</span>(<span class="bu">len</span>(train_ds))   <span class="co"># e.g. ➜ 20_000</span></span>
-<span id="cb3-9"><a href=""></a>img, y <span class="op">=</span> train_ds[<span class="dv">0</span>]   <span class="co"># one (tensor, label) pair</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="im">from</span> torchvision <span class="im">import</span> transforms</span>
+<span id="cb3-2"><a href="" aria-label="2"></a></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>train_ds <span class="op">=</span> MyDataset(</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>    <span class="st">"data/cats_vs_dogs"</span>,</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>    split<span class="op">=</span><span class="st">"train"</span>,</span>
+<span id="cb3-6"><a href="" aria-label="6"></a>    transform<span class="op">=</span>transforms.ToTensor()</span>
+<span id="cb3-7"><a href="" aria-label="7"></a>)</span>
+<span id="cb3-8"><a href="" aria-label="8"></a><span class="bu">print</span>(<span class="bu">len</span>(train_ds))   <span class="co"># e.g. ➜ 20_000</span></span>
+<span id="cb3-9"><a href="" aria-label="9"></a>img, y <span class="op">=</span> train_ds[<span class="dv">0</span>]   <span class="co"># one (tensor, label) pair</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="the-dataloader-at-a-glance" class="slide level2">
 <h2>The <strong>DataLoader</strong> at a glance</h2>
@@ -643,25 +594,26 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 </section>
 <section id="typical-dataloader-code" class="slide level2">
 <h2>Typical DataLoader code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>train_loader <span class="op">=</span> torch.utils.data.DataLoader(</span>
-<span id="cb4-2"><a href=""></a>    dataset<span class="op">=</span>train_ds,</span>
-<span id="cb4-3"><a href=""></a>    batch_size<span class="op">=</span><span class="dv">64</span>,</span>
-<span id="cb4-4"><a href=""></a>    shuffle<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb4-5"><a href=""></a>    num_workers<span class="op">=</span><span class="dv">4</span>,      <span class="co"># 4 CPU workers</span></span>
-<span id="cb4-6"><a href=""></a>)</span>
-<span id="cb4-7"><a href=""></a></span>
-<span id="cb4-8"><a href=""></a><span class="cf">for</span> images, labels <span class="kw">in</span> train_loader:</span>
-<span id="cb4-9"><a href=""></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a>train_loader <span class="op">=</span> torch.utils.data.DataLoader(</span>
+<span id="cb4-2"><a href="" aria-label="2"></a>    dataset<span class="op">=</span>train_ds,</span>
+<span id="cb4-3"><a href="" aria-label="3"></a>    batch_size<span class="op">=</span><span class="dv">64</span>,</span>
+<span id="cb4-4"><a href="" aria-label="4"></a>    shuffle<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>    num_workers<span class="op">=</span><span class="dv">4</span>,      <span class="co"># 4 CPU workers</span></span>
+<span id="cb4-6"><a href="" aria-label="6"></a>)</span>
+<span id="cb4-7"><a href="" aria-label="7"></a></span>
+<span id="cb4-8"><a href="" aria-label="8"></a><span class="cf">for</span> images, labels <span class="kw">in</span> train_loader:</span>
+<span id="cb4-9"><a href="" aria-label="9"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="quick-networks-with-nn.sequential" class="slide level2">
 <h2>Quick networks with <code>nn.Sequential</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href=""></a>mlp <span class="op">=</span> torch.nn.Sequential(</span>
-<span id="cb5-2"><a href=""></a>    torch.nn.Linear(<span class="dv">784</span>, <span class="dv">256</span>), torch.nn.ReLU(),</span>
-<span id="cb5-3"><a href=""></a>    torch.nn.Linear(<span class="dv">256</span>, <span class="dv">64</span>),  torch.nn.ReLU(),</span>
-<span id="cb5-4"><a href=""></a>    torch.nn.Linear(<span class="dv">64</span>, <span class="dv">10</span>)</span>
-<span id="cb5-5"><a href=""></a>)</span>
-<span id="cb5-6"><a href=""></a></span>
-<span id="cb5-7"><a href=""></a>out <span class="op">=</span> mlp(torch.rand(<span class="dv">32</span>, <span class="dv">784</span>))  <span class="co"># 32‑sample batch</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>mlp <span class="op">=</span> torch.nn.Sequential(</span>
+<span id="cb5-2"><a href="" aria-label="2"></a>    torch.nn.Linear(<span class="dv">784</span>, <span class="dv">256</span>), torch.nn.ReLU(),</span>
+<span id="cb5-3"><a href="" aria-label="3"></a>    torch.nn.Linear(<span class="dv">256</span>, <span class="dv">64</span>),  torch.nn.ReLU(),</span>
+<span id="cb5-4"><a href="" aria-label="4"></a>    torch.nn.Linear(<span class="dv">64</span>, <span class="dv">10</span>)</span>
+<span id="cb5-5"><a href="" aria-label="5"></a>)</span>
+<span id="cb5-6"><a href="" aria-label="6"></a><span class="co"># Forward pass with a batch of 32 samples</span></span>
+<span id="cb5-7"><a href="" aria-label="7"></a>x <span class="op">=</span> torch.rand(<span class="dv">32</span>, <span class="dv">784</span>)</span>
+<span id="cb5-8"><a href="" aria-label="8"></a>out <span class="op">=</span> mlp(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Great for simple feed‑forward stacks when no branching logic is needed.</p>
 </section>
 <section id="nn.module-overview" class="slide level2">
@@ -677,31 +629,28 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 </section>
 <section id="declaring-layers-in-__init__" class="slide level2">
 <h2>Declaring layers in <code>__init__</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">class</span> MyCNN(torch.nn.Module):</span>
-<span id="cb6-2"><a href=""></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, num_classes<span class="op">=</span><span class="dv">2</span>):</span>
-<span id="cb6-3"><a href=""></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
-<span id="cb6-4"><a href=""></a>        <span class="va">self</span>.features <span class="op">=</span> torch.nn.Sequential(</span>
-<span id="cb6-5"><a href=""></a>            torch.nn.Conv2d(<span class="dv">3</span>, <span class="dv">32</span>, <span class="dv">3</span>, padding<span class="op">=</span><span class="dv">1</span>), torch.nn.ReLU(),</span>
-<span id="cb6-6"><a href=""></a>            torch.nn.MaxPool2d(<span class="dv">2</span>),</span>
-<span id="cb6-7"><a href=""></a>            torch.nn.Conv2d(<span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">3</span>, padding<span class="op">=</span><span class="dv">1</span>), torch.nn.ReLU(),</span>
-<span id="cb6-8"><a href=""></a>            torch.nn.MaxPool2d(<span class="dv">2</span>)</span>
-<span id="cb6-9"><a href=""></a>        )</span>
-<span id="cb6-10"><a href=""></a>        <span class="va">self</span>.classifier <span class="op">=</span> torch.nn.Linear(<span class="dv">64</span><span class="op">*</span><span class="dv">56</span><span class="op">*</span><span class="dv">56</span>, num_classes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a><span class="kw">class</span> MyMLP(torch.nn.Module):</span>
+<span id="cb6-2"><a href="" aria-label="2"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, num_classes<span class="op">=</span><span class="dv">10</span>):</span>
+<span id="cb6-3"><a href="" aria-label="3"></a>        <span class="bu">super</span>().<span class="fu">__init__</span>()</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>        <span class="va">self</span>.classifier <span class="op">=</span> torch.nn.Sequential(</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>            torch.nn.Linear(<span class="dv">784</span>, <span class="dv">256</span>), torch.nn.ReLU(),</span>
+<span id="cb6-6"><a href="" aria-label="6"></a>            torch.nn.Linear(<span class="dv">256</span>, <span class="dv">64</span>),  torch.nn.ReLU(),</span>
+<span id="cb6-7"><a href="" aria-label="7"></a>            torch.nn.Linear(<span class="dv">64</span>, num_classes)</span>
+<span id="cb6-8"><a href="" aria-label="8"></a>        )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="the-forward-pass" class="slide level2">
 <h2>The <code>forward</code> pass</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href=""></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
-<span id="cb7-2"><a href=""></a>        x <span class="op">=</span> <span class="va">self</span>.features(x)   <span class="co"># conv stack</span></span>
-<span id="cb7-3"><a href=""></a>        x <span class="op">=</span> x.flatten(<span class="dv">1</span>)       <span class="co"># N,…</span></span>
-<span id="cb7-4"><a href=""></a>        x <span class="op">=</span> <span class="va">self</span>.classifier(x) <span class="co"># logits</span></span>
-<span id="cb7-5"><a href=""></a>        <span class="cf">return</span> x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>    <span class="kw">def</span> forward(<span class="va">self</span>, x):</span>
+<span id="cb7-2"><a href="" aria-label="2"></a>        x <span class="op">=</span> x.flatten(<span class="dv">1</span>)        <span class="co"># (N, 1, 28, 28) -&gt; (N, 784) </span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a>        x <span class="op">=</span> <span class="va">self</span>.classifier(x)  <span class="co"># fully connected layers</span></span>
+<span id="cb7-4"><a href="" aria-label="4"></a>        <span class="cf">return</span> x                <span class="co"># logits</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Only <strong>forward</strong> is needed – back‑prop is handled automatically.</p>
 </section>
 <section id="calling-the-model-calling-forward" class="slide level2">
 <h2>Calling the model ≈ calling <code>forward</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a>model <span class="op">=</span> MyCNN()</span>
-<span id="cb8-2"><a href=""></a>logits1 <span class="op">=</span> model(images)          <span class="co"># preferred ✔</span></span>
-<span id="cb8-3"><a href=""></a>logits2 <span class="op">=</span> model.forward(images)  <span class="co"># works, but avoid</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-label="1"></a>model <span class="op">=</span> MyMLP()</span>
+<span id="cb8-2"><a href="" aria-label="2"></a>logits1 <span class="op">=</span> model(images)          <span class="co"># preferred ✔</span></span>
+<span id="cb8-3"><a href="" aria-label="3"></a>logits2 <span class="op">=</span> model.forward(images)  <span class="co"># works, but avoid</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>model(input)</code> internally routes to <code>model.forward(input)</code> via <code>__call__</code>.</p>
 </section>
 <section id="key-takeaways" class="slide level2">
@@ -733,143 +682,6 @@ L_{\text{MSE}} &amp;= \frac{1}{n}\sum_{i=1}^{n}(y_{i} - f(x_{i}))^{2}\\
 <li>In this exercise, you will train a fully-connected neural network to <span style="text-decoration: underline;"><em>classify the species</em></span> of penguins based on certain physical features.</li>
 <li><a href="https://github.com/allisonhorst/palmerpenguins">https://github.com/allisonhorst/palmerpenguins</a></li>
 </ul>
-</section>
-<section id="exercise-2-regression" class="slide level2">
-<h2>Exercise 2 – regression</h2>
-<ul>
-<li>In this exercise, you will train a fully-connected neural network to <span style="text-decoration: underline;"><em>predict the mass</em></span> of penguins based on other physical features.</li>
-<li><a href="https://github.com/allisonhorst/palmerpenguins">https://github.com/allisonhorst/palmerpenguins</a></li>
-</ul>
-</section></section>
-<section>
-<section id="part-2-fun-with-cnns" class="title-slide slide level1 center">
-<h1>Part 2: Fun with CNNs</h1>
-
-</section>
-<section id="convolutional-neural-networks-cnns-why" class="slide level2 smaller">
-<h2>Convolutional neural networks (CNNs): why?</h2>
-<p>Advantages over simple ANNs:</p>
-<ul>
-<li>They require far fewer parameters per layer.
-<ul>
-<li>The forward pass of a conv layer involves running a filter of fixed size over the inputs.</li>
-<li>The number of parameters per layer <em>does not</em> depend on the input size.</li>
-</ul></li>
-<li>They are a much more natural choice of function for <em>image-like</em> data:</li>
-</ul>
-<div class="columns">
-<div class="column" style="width:10%;">
-
-</div><div class="column" style="width:35%;">
-<p><img data-src="https://machinelearningmastery.com/wp-content/uploads/2019/03/Plot-of-the-First-Nine-Photos-of-Dogs-in-the-Dogs-vs-Cats-Dataset.png"></p>
-</div><div class="column" style="width:10%;">
-
-</div><div class="column" style="width:35%;">
-<p><img data-src="https://machinelearningmastery.com/wp-content/uploads/2019/03/Plot-of-the-First-Nine-Photos-of-Cats-in-the-Dogs-vs-Cats-Dataset.png"></p>
-</div></div>
-<div class="attribution">
-<p>Image source: <a href="https://machinelearningmastery.com/how-to-develop-a-convolutional-neural-network-to-classify-photos-of-dogs-and-cats/">Machine Learning Mastery</a></p>
-</div>
-</section>
-<section id="convolutional-neural-networks-cnns-why-1" class="slide level2 smaller">
-<h2>Convolutional neural networks (CNNs): why?</h2>
-<p>Some other points:</p>
-<ul>
-<li>Convolutional layers are translationally invariant:
-<ul>
-<li>i.e.&nbsp;they don’t care <em>where</em> the “dog” is in the image.</li>
-</ul></li>
-<li>Convolutional layers are <em>not</em> rotationally invariant.
-<ul>
-<li>e.g.&nbsp;a model trained to detect correctly-oriented human faces will likely fail on upside-down images</li>
-<li>We can address this with data augmentation (explored in exercises).</li>
-</ul></li>
-</ul>
-</section>
-<section id="what-is-a-1d-convolutional-layer" class="slide level2 smaller">
-<h2>What is a (1D) convolutional layer?</h2>
-
-<img data-src="1d-conv.png" class="r-stretch"><p>See the <a href="https://pytorch.org/docs/stable/generated/torch.nn.Conv1d.html"><code>torch.nn.Conv1d</code> docs</a></p>
-</section>
-<section id="d-convolutional-layer" class="slide level2 smaller">
-<h2>2D convolutional layer</h2>
-<ul>
-<li>Same idea as in on dimension, but in two (funnily enough).</li>
-</ul>
-
-<img data-src="2d-conv.png" class="r-stretch"><ul>
-<li>Everthing else proceeds in the same way as with the 1D case.</li>
-<li>See the <a href="https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html"><code>torch.nn.Conv2d</code> docs</a>.</li>
-<li>As with Linear layers, Conv2d layers also have non-linear activations applied to them.</li>
-</ul>
-</section>
-<section id="typical-cnn-overview" class="slide level2 smaller">
-<h2>Typical CNN overview</h2>
-<div class="quarto-layout-panel" data-layout="[ 0.5, 0.5 ]">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img data-src="https://miro.medium.com/v2/resize:fit:1162/format:webp/1*tvwYybdIwvoOs0DuUEJJTg.png"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<ul>
-<li>Series of conv layers extract features from the inputs.
-<ul>
-<li>Often called an encoder.</li>
-</ul></li>
-<li>Adaptive pooling layer:
-<ul>
-<li>Image-like objects <span class="math inline">\(\to\)</span> vectors.</li>
-<li>Standardises size.</li>
-<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.AdaptiveAvgPool2d.html"><code>torch.nn.AdaptiveAvgPool2d</code></a></li>
-<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.AdaptiveMaxPool2d.html"><code>torch.nn.AdaptiveMaxPool2d</code></a></li>
-</ul></li>
-<li>Classification (or regression) head.</li>
-</ul>
-</div>
-</div>
-</div>
-<ul>
-<li>For common CNN architectures see <a href="https://pytorch.org/vision/stable/models.html"><code>torchvision.models</code> docs</a>.</li>
-</ul>
-<div class="attribution">
-<p>Image source: <a href="https://medium.com/techiepedia/binary-image-classifier-cnn-using-tensorflow-a3f5d6746697">medium.com - binary image classifier cnn using tensorflow</a></p>
-</div>
-</section></section>
-<section>
-<section id="exercises-1" class="title-slide slide level1 center">
-<h1>Exercises</h1>
-
-</section>
-<section id="exercise-1-classification-1" class="slide level2">
-<h2>Exercise 1 – classification</h2>
-<h3 id="mnist-hand-written-digits.">MNIST hand-written digits.</h3>
-<div class="quarto-layout-panel" data-layout="[ 0.5, 0.5 ]">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img data-src="https://i.ytimg.com/vi/0QI3xgXuB-Q/hqdefault.jpg"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
-<ul>
-<li>In this exercise we’ll train a CNN to classify hand-written digits in the MNIST dataset.</li>
-<li>See the <a href="https://en.wikipedia.org/wiki/MNIST_database">MNIST database wiki</a> for more details.</li>
-</ul>
-</div>
-</div>
-</div>
-<div class="attribution">
-<p>Image source: <a href="https://www.npmjs.com/package/mnist">npmjs.com</a></p>
-</div>
-</section>
-<section id="exercise-2regression" class="slide level2">
-<h2>Exercise 2—regression</h2>
-<h3 id="random-ellipse-problem">Random ellipse problem</h3>
-<ul>
-<li><p>In this exercise, we’ll train a CNN to estimate the centre <span class="math inline">\((x_{\text{c}}, y_{\text{c}})\)</span> and the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> radii of an ellipse defined by <span class="math display">\[
-\frac{(x - x_{\text{c}})^{2}}{r_{x}^{2}} + \frac{(y - y_{\text{c}})^{2}}{r_{y}^{2}} = 1
-\]</span></p></li>
-<li><p>The ellipse, and its background, will have random colours chosen uniformly on <span class="math inline">\(\left[0,\ 255\right]^{3}\)</span>.</p></li>
-<li><p>In short, the model must learn to estimate <span class="math inline">\(x_{\text{c}}\)</span>, <span class="math inline">\(y_{\text{c}}\)</span>, <span class="math inline">\(r_{x}\)</span> and <span class="math inline">\(r_{y}\)</span>.</p></li>
-</ul>
 <!-- # Further information -->
 <!-- ## Slides
 
@@ -882,11 +694,16 @@ The html and source can be found [on GitHub](https://github.com/Cambridge-ICCS/p
 <h2>Contact</h2>
 <p>For more information we can be reached at:</p>
 <div class="columns" style="font-size: 60%">
-<div class="column" style="width:33%;">
+<div class="column" style="width:25%;">
 <p><i class="fa-solid fa-pencil" aria-label="pencil"></i> &nbsp;Isaac Akanho</p>
 <p><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> &nbsp;<a href="https://iccs.cam.ac.uk/about-us/our-team">ICCS/UoCambridge</a></p>
 <p><i class="fa-solid fa-envelope" aria-label="envelope"></i> &nbsp;<a href="mailto:ia464@cam.ac.uk">ia464[AT]cam.ac.uk</a></p>
 <p><i class="fa-brands fa-github" aria-label="github"></i> &nbsp;<a href="https://github.com/isaacaka">isaacaka</a></p>
+</div><div class="column" style="width:25%;">
+<p><i class="fa-solid fa-pencil" aria-label="pencil"></i> &nbsp;David Kamm</p>
+<p><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> &nbsp;<a href="https://iccs.cam.ac.uk/about-us/our-team">ICCS/UoCambridge</a></p>
+<p><i class="fa-solid fa-envelope" aria-label="envelope"></i> &nbsp;<a href="mailto:dk789@cam.ac.uk">dk789[AT]cam.ac.uk</a></p>
+<p><i class="fa-brands fa-github" aria-label="github"></i> &nbsp;<a href="https://github.com/vopikamm">vopikamm</a></p>
 </div><!-- ::: {.column width="25%"}
 
  \ Joe Wallwork
@@ -897,14 +714,14 @@ The html and source can be found [on GitHub](https://github.com/Cambridge-ICCS/p
 
  \ [jwallwork23](https://github.com/jwallwork23)
 
-::: --><div class="column" style="width:33%;">
+::: --><div class="column" style="width:25%;">
 <p><i class="fa-solid fa-pencil" aria-label="pencil"></i> &nbsp;Jack Atkinson</p>
 <p><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> &nbsp;<a href="https://iccs.cam.ac.uk/about-us/our-team">ICCS/UoCambridge</a></p>
 <p><i class="fa-solid fa-globe" aria-label="globe"></i> &nbsp;<a href="https://jackatkinson.net">jackatkinson.net</a></p>
 <p><i class="fa-solid fa-envelope" aria-label="envelope"></i> &nbsp;<a href="mailto:jwa34@cam.ac.uk">jwa34[AT]cam.ac.uk</a></p>
 <p><i class="fa-brands fa-github" aria-label="github"></i> &nbsp;<a href="https://github.com/jatkinson1000">jatkinson1000</a></p>
 <p><i class="fa-brands fa-mastodon" aria-label="mastodon"></i> &nbsp;<a href="https://hachyderm.io/@jatkinson1000">@jatkinson1000@fosstodon.org</a></p>
-</div><div class="column" style="width:33%;">
+</div><div class="column" style="width:25%;">
 <p><i class="fa-solid fa-pencil" aria-label="pencil"></i> &nbsp;Jim Denholm</p>
 <p><i class="fa-solid fa-person-digging" aria-label="person-digging"></i> &nbsp;UoCambridge</p>
 <p><i class="fa-solid fa-globe" aria-label="globe"></i> &nbsp;<a href="https://uk.linkedin.com/in/jim-denholm-13043b189">linkedin</a></p>
@@ -957,7 +774,7 @@ Atkinson, Jack, and Jim Denholm. 2024. <span>“<span class="nocase">Practical m
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1212,7 +1029,8 @@ Atkinson, Jack, and Jim Denholm. 2024. <span>“<span class="nocase">Practical m
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1221,8 +1039,69 @@ Atkinson, Jack, and Jim Denholm. 2024. <span>“<span class="nocase">Practical m
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1236,6 +1115,7 @@ Atkinson, Jack, and Jim Denholm. 2024. <span>“<span class="nocase">Practical m
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
