@@ -250,7 +250,7 @@ To fit a model we need:
 - An optimisation procedure (often SGD and other flavours of SGD).
 
 ::: {.fragment .fade-in}
-To evaluate how well our model performs, we can split our data into **training** and **validation** sets.
+To evaluate how well our model performs, we can split our data into **training**, **validation** and **testing** sets.
 :::
 
 
