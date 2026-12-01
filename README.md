@@ -57,22 +57,11 @@ The slides for this workshop can be viewed on the ICCS Summer School Website:
 The slides are generated from markdown using quarto.
 The raw markdown and html files can be found in the [slides](slides/) directory.
 
-### Exercises
-The exercises for the course can be found in the [exercises](exercises/) directory.  
-These take the form of partially complete jupyter notebooks.
 
 ### Videos
 Videos from past workshops may be useful if you are following along independently.  
 These can be found on the [ICCS youtube channel](https://www.youtube.com/@instituteofcomputingforcli3982) 
 under the 2023 Summer School materials.
-
-### Worked Solutions
-Worked solutions for all of the exercises can be found in the [worked solutions](worked-solutions/) directory.  
-These are for recapping after the course in case you missed anything, and contain ideal solutions complete with
-[docstrings](https://peps.python.org/pep-0257/), outfitted with
-[type hints](https://docs.python.org/3/library/typing.html),
-[linted](https://docs.pylint.org/intro.html), and conforming to the
-[black](https://black.readthedocs.io/en/stable/) code style.
 
 
 ## Preparation and prerequisites
